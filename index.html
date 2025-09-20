@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Boutique</title>
+  <style>
+    body {font-family: Arial, sans-serif; text-align:center; background:#f8f9fa; margin:0;}
+    .page {display:none; padding:30px;}
+    .active {display:block;}
+    input, button {display:block; width:80%; margin:10px auto; padding:10px; border-radius:8px; border:1px solid #ccc;}
+    button {background:#e91e63; color:white; cursor:pointer;}
+    button:hover {background:#c2185b;}
+    h1,h2,h3 {color:#333;}
+  </style>
+</head>
+<body>
+
+<!-- Welcome Page -->
+<div id="welcome" class="page active">
+  <h1>Welcome to <br> Smart Boutique</h1>
+  <button onclick="showPage('login')">Next</button>
+</div>
+
+<!-- Login Page -->
+<div id="login" class="page">
+  <h2>Member Login</h2>
+  <input type="email" placeholder="Email">
+  <input type="password" placeholder="Password">
+  <input type="password" placeholder="Confirm Password">
+  <button onclick="showPage('orders')">Sign In</button>
+</div>
+
+<!-- Orders Page -->
+<div id="orders" class="page">
+  <h2>Custom Orders</h2>
+  <h3>Customer Details</h3>
+  <input type="text" placeholder="Full Name">
+  <input type="tel" placeholder="Phone Number">
+  <h3>Measurements</h3>
+  <input type="text" placeholder="Bust">
+  <input type="text" placeholder="Waist">
+  <input type="text" placeholder="Hip">
+  <h3>Design Notes</h3>
+  <input type="text" placeholder="Colour">
+  <input type="text" placeholder="Embroidery">
+  <input type="file">
+  <button onclick="showPage('classes')">Next</button>
+</div>
+
+<!-- Classes Page -->
+<div id="classes" class="page">
+  <h2>Class Booking</h2>
+  <p>Aari Work – Apr 20 – 1:00-3:00PM – ₹2000</p>
+  <p>Stitching – Apr 21 – 9:00-11:00AM – ₹1500</p>
+  <p>Fabric Painting – Apr 21 – 1:00-3:00PM – ₹2000</p>
+  <button onclick="showPage('management')">Online Registration & Payment</button>
+</div>
+
+<!-- Management Page -->
+<div id="management" class="page">
+  <h2>Product Management</h2>
+  <button>Add/Edit Products</button>
+  <button>Catalog Images</button>
+  <button>Set Price</button>
+  <h3>Order & Rental Tracking</h3>
+  <button>Customer Orders</button>
+  <button>Rental Status</button>
+  <h3>Class Management</h3>
+  <button>Class Schedules</button>
+  <button>Student Enrollment</button>
+  <h3>Reports</h3>
+  <button>Sales Reports</button>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+</script>
+</body>
+</html>
